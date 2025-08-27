@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "892033220738",
+    "project_id": "evently-project-e1610",
+    "storage_bucket": "evently-project-e1610.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:892033220738:android:5c097a99666ba1e8aa749b",
+        "android_client_info": {
+          "package_name": "com.example.evently_project"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "892033220738-cc8cvhnqh5ipfvcp7um2ksercujd71bq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.evently_project",
+            "certificate_hash": "4dd068f92828cdfe8354b8103ef03562075db96b"
+          }
+        },
+        {
+          "client_id": "892033220738-7tmvclmq23rdm08uiq2862v0rpua3ck9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAuRnpGW8yndy8_xDHjXNcDIC-ww7DZ7nI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "892033220738-7tmvclmq23rdm08uiq2862v0rpua3ck9.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "892033220738-8p7m4ba6ueodpna2jdl70nn9f4e7fkd2.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.eventlyProject"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

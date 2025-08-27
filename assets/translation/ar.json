@@ -1,0 +1,24 @@
+
+{
+  "startTitle": "خصّص تجربتك",
+  "startDesc": "اختر تفضيلك من حيث السمة واللغة للبدء بتجربة مريحة ومخصصة تناسب أسلوبك.",
+  "language": "اللغة",
+  "theme": "السمة",
+  "email": "البريد الإلكتروني",
+  "password": "كلمة المرور",
+  "letsstart": "لنبدأ",
+  "forgetPassword": "هل نسيت كلمة المرور؟",
+  "login": "تسجيل الدخول",
+  "dontHaveAccount": "ليس لديك حساب؟ ",
+  "createaccount": "إنشاء حساب",
+  "or": "أو",
+  "loginGoogle": "تسجيل الدخول باستخدام جوجل",
+  "register": "تسجيل",
+  "name": "الاسم",
+  "repassword": "إعادة كلمة المرور",
+  "alreadyHaveAccount": "هل لديك حساب بالفعل؟",
+  "ResetPassword": "إعادة تعيين كلمة المرور",
+  "shouldempty": "يجب ألا يكون فارغًا",
+  "loginwithgoogle": "تسجيل"
+
+}
