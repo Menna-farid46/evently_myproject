@@ -1,5 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:evently_project/core/dialog_utils.dart';
+import 'package:evently_project/core/remote/network/Firestore.dart';
+import 'package:evently_project/model/user_dm.dart';
+import 'package:evently_project/ui/home/screen/home_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -213,19 +216,31 @@ class _RegisterScreenState extends State<RegisterScreen> {
     try {
       DialogUtils.showLoadingDialog(context);
      var credential = await FirebaseAuth.instance.createUserWithEmailAndPassword(
-        email: emailcontroller.text,
+        email: emailcontroller.text.trim(),
         password: passwordcontroller.text,
       );
+await FirestoreManager.createUser(UserDM(
+  id: credential.user?.uid,
+  email: emailcontroller.text,
+  name: namecontroller.text,
+));
      Navigator.pop(context);//لو دخل catch كدا مش هينفذ line دا
+      Navigator.pushNamedAndRemoveUntil(context, HomeScreen.routeNames,(route) => false,);//new هشيل backbutton in homescreen
     } on FirebaseAuthException catch (e) {
       Navigator.pop(context);//exception معين
       if (e.code == 'weak-password') {
-        print('The password provided is too weak.');
+        DialogUtils.showMessageDialog(context,  "passwordWeak".tr());
       } else if (e.code == 'email-already-in-use') {
-        print('The account already exists for that email.');
+        DialogUtils.showMessageDialog(context,  "email already exist".tr());
+      }
+      else{
+        DialogUtils.showMessageDialog(context,  e.toString());
+
       }
     } catch (e) {//any exception
       print(e.toString());
+      DialogUtils.showMessageDialog(context,  e.toString());
+
     }
   }
 }

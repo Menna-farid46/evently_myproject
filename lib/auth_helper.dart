@@ -1,4 +1,4 @@
-import 'package:evently_project/user_dm.dart';
+import 'package:evently_project/model/user_dm.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -30,7 +30,6 @@ class GoogleSignInService {
           id: fireBaseUser.uid,
           email: fireBaseUser.email ?? "Unknown",
           name: fireBaseUser.displayName ?? "",
-          favoriteEvents: [],
         );
 
         await addUserToFirestore(newUser);
@@ -49,7 +48,6 @@ class GoogleSignInService {
         "id": user.id,
         "name": user.name,
         "email": user.email,
-        "favoriteEvents": user.favoriteEvents,
       }, SetOptions(merge: true));
     } catch (e) {
       print("Error adding user to Firestore: $e");

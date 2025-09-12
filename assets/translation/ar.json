@@ -19,6 +19,9 @@
   "alreadyHaveAccount": "هل لديك حساب بالفعل؟",
   "ResetPassword": "إعادة تعيين كلمة المرور",
   "shouldempty": "يجب ألا يكون فارغًا",
-  "loginwithgoogle": "تسجيل"
+  "loginwithgoogle": "تسجيل",
+  "okay": "حسنآ",
+  "email already exist":"البريد الإلكتروني مسجل بالفعل",
+  "passwordWeak": "كلمه المرور ضعيفه"
 
 }

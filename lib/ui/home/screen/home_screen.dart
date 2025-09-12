@@ -1,3 +1,5 @@
+import 'package:evently_project/ui/login/screen/login_screen.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -6,6 +8,16 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+
+    return Scaffold(
+      appBar: AppBar(
+        actions: [
+          IconButton(onPressed: (){
+            FirebaseAuth.instance.signOut();// signout on firebase =delete email on firebase
+            Navigator.pushReplacementNamed(context, LoginScreen.routeName);
+          }, icon: Icon(Icons.logout))
+        ],
+      ),
+    );
   }
 }

@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:evently_project/auth_helper.dart';
+import 'package:evently_project/core/dialog_utils.dart';
 import 'package:evently_project/core/resources/AssetsManager.dart';
 import 'package:evently_project/core/resources/StringsManager.dart';
 import 'package:evently_project/core/resources/constants.dart';
@@ -8,7 +9,8 @@ import 'package:evently_project/core/reusable_componets/custom_field.dart';
 import 'package:evently_project/ui/forget_password/Screen/forget_password_screen.dart';
 import 'package:evently_project/ui/home/screen/home_screen.dart';
 import 'package:evently_project/ui/register/screen/register_screen.dart';
-import 'package:evently_project/user_dm.dart';
+import 'package:evently_project/model/user_dm.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -32,7 +34,7 @@ class _LoginScreenState extends State<LoginScreen> {
   late TextEditingController emailcontroller;
   late TextEditingController passwordcontroller;
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
-  GoogleSignInService googleSignInService=GoogleSignInService();
+  GoogleSignInService googleSignInService = GoogleSignInService();
 
   @override
   void initState() {
@@ -40,7 +42,6 @@ class _LoginScreenState extends State<LoginScreen> {
     super.initState();
     emailcontroller = TextEditingController();
     passwordcontroller = TextEditingController();
-
   }
 
   @override
@@ -54,8 +55,8 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     ThemeProvider themeProvider = Provider.of<ThemeProvider>(context);
-    if(context.locale.languageCode=="ar"){
-      selectedlanguage=1;
+    if (context.locale.languageCode == "ar") {
+      selectedlanguage = 1;
     }
     return Scaffold(
       body: SafeArea(
@@ -105,16 +106,21 @@ class _LoginScreenState extends State<LoginScreen> {
                     alignment: AlignmentDirectional.centerEnd,
                     child: TextButton(
                       onPressed: () {
-                        Navigator.pushNamed(context, ForgetPasswordScreen.routeName);
+                        Navigator.pushNamed(
+                          context,
+                          ForgetPasswordScreen.routeName,
+                        );
                       },
                       child: Text(
                         "forgetPassword".tr(),
-                        style: Theme.of(
-                          context,
-                        ).textTheme.titleSmall?.copyWith(fontSize: 16
-                        ,decoration: TextDecoration.underline,
-                        decorationColor: Theme.of(context).colorScheme.primary,
-                        decorationThickness: 2),
+                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          fontSize: 16,
+                          decoration: TextDecoration.underline,
+                          decorationColor: Theme.of(
+                            context,
+                          ).colorScheme.primary,
+                          decorationThickness: 2,
+                        ),
                       ),
                     ),
                   ),
@@ -122,59 +128,80 @@ class _LoginScreenState extends State<LoginScreen> {
                   Container(
                     width: double.infinity,
                     child: CustomButten("login".tr(), () {
-                      formKey.currentState!.validate();
+                      signIn();
                     }),
                   ),
                   SizedBox(height: 24),
-                  Row(mainAxisAlignment: MainAxisAlignment.center,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text("dontHaveAccount".tr(),style:Theme.of(context).textTheme.bodySmall,),
+                      Text(
+                        "dontHaveAccount".tr(),
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
                       TextButton(
                         onPressed: () {
-                          Navigator.pushNamed(context,  RegisterScreen.routeName);
+                          Navigator.pushNamed(
+                            context,
+                            RegisterScreen.routeName,
+                          );
                         },
                         child: Text(
                           "createaccount".tr(),
-                          style: Theme.of(
-                            context,
-                          ).textTheme.titleSmall?.copyWith(fontSize: 16
-                              ,decoration: TextDecoration.underline,
-                              decorationColor: Theme.of(context).colorScheme.primary,
-                              decorationThickness: 2),
+                          style: Theme.of(context).textTheme.titleSmall
+                              ?.copyWith(
+                                fontSize: 16,
+                                decoration: TextDecoration.underline,
+                                decorationColor: Theme.of(
+                                  context,
+                                ).colorScheme.primary,
+                                decorationThickness: 2,
+                              ),
                         ),
-
-                      )],
+                      ),
+                    ],
                   ),
                   SizedBox(height: 24),
-                  ElevatedButton(onPressed: ()async{
-                    UserDM? user=
-                   await googleSignInService.signInWithGoogle();
-                    if(user!=null){
-                      Navigator.pushNamed(context, HomeScreen.routeNames);
-                    }
-                  },
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Image.asset(AssetsManager.google,height: 24,width: 24,),
-                          SizedBox(width: 10,),
-                          Text(StringsManager.loginwithgoogle),
-                        ],
-                      ),
+                  ElevatedButton(
+                    onPressed: () async {
+                      UserDM? user = await googleSignInService
+                          .signInWithGoogle();
+                      if (user != null) {
+                        Navigator.pushNamed(context, HomeScreen.routeNames);
+                      }
+                    },
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Image.asset(
+                          AssetsManager.google,
+                          height: 24,
+                          width: 24,
+                        ),
+                        SizedBox(width: 10),
+                        Text(StringsManager.loginwithgoogle),
+                      ],
+                    ),
                     style: ElevatedButton.styleFrom(
                       padding: EdgeInsets.symmetric(vertical: 16),
 
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16),side: BorderSide(color: Theme.of(context).colorScheme.outline)),
-                    ),),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                        side: BorderSide(
+                          color: Theme.of(context).colorScheme.outline,
+                        ),
+                      ),
+                    ),
+                  ),
                   SizedBox(height: 24),
 
                   CustomSwitch(
                     onChange: (value) {
                       setState(() {
                         selectedlanguage = value;
-                        if(selectedlanguage==1){
+                        if (selectedlanguage == 1) {
                           context.setLocale(Locale("ar"));
-                        }else{
+                        } else {
                           context.setLocale(Locale("en"));
                         }
                       });
@@ -187,7 +214,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     ],
                     current: selectedlanguage,
                   ),
-
                 ],
               ),
             ),
@@ -195,5 +221,36 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
       ),
     );
+  }
+
+  void signIn() async {
+    if (formKey.currentState!.validate()) {
+      try {
+        DialogUtils.showLoadingDialog(context);
+        var credential = await FirebaseAuth.instance.signInWithEmailAndPassword(
+          email: emailcontroller.text.trim(),
+          password: passwordcontroller.text,
+        );
+        Navigator.pop(context);
+        Navigator.pushReplacementNamed(context, HomeScreen.routeNames);
+      } on FirebaseAuthException catch (e) {
+        Navigator.pop(context);
+        if (e.code == 'user-not-found') {
+          DialogUtils.showMessageDialog(
+            context,
+            'No user found for that email',
+          );
+          // dont forget translate
+        } else if (e.code == 'Wrong - password') {
+          DialogUtils.showMessageDialog(
+            context,
+            'Wrong password provider for that user',
+          );
+          // dont forget translate
+        } else {
+          DialogUtils.showMessageDialog(context, e.toString());
+        }
+      }
+    }
   }
 }

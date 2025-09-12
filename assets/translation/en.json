@@ -18,5 +18,8 @@
   "alreadyHaveAccount": "Already Have Account ?",
   "ResetPassword": "Reset Password",
   "shouldempty": "should not be empty",
-  "loginwithgoogle": "Login with Google"
+  "loginwithgoogle": "Login with Googl",
+  "okay": "Okay",
+  "email already exist": "Email already exist",
+  "passwordWeak": "The password provided is too weak."
 }
